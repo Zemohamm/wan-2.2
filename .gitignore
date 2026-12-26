@@ -1,0 +1,40 @@
+# Models, installed packages, other people's source code and build output: setup.sh brings them back
+/hf
+/image-model
+/matte-model
+/venv
+/voice-venv
+/src
+/build
+/taehv
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# This repository is public. Real work (customers, leads, emails, personal files) stays out of it
+/projects
+/private
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*token*
+
+# Output
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.zip
+clips
+takes
+pool
+cut
+out
+mp4
+/studio/photos
+/examples/*/art/
+/examples/*/quick/*/

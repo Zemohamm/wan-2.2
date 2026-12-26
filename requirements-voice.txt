@@ -1,0 +1,17 @@
+# Voices and speech checks (Python 3.12, a second setup because Chatterbox needs older versions)
+numpy>=1.24,<2
+torch==2.6.0
+torchaudio==2.6.0
+transformers==5.2.0
+diffusers==0.29.0
+librosa==0.11.0
+s3tokenizer==0.3.0
+conformer==0.3.2
+safetensors==0.5.3
+pyloudnorm==0.2.0
+omegaconf==2.4.0
+soundfile==0.14.0
+misaki[en]==0.9.4
+loguru==0.8.0
+faster-whisper==1.2.1
+resemble-perth @ git+https://github.com/resemble-ai/Perth.git@master

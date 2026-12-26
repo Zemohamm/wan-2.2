@@ -1,0 +1,6 @@
+{
+  "donut": {
+    "say": ["Sir... is this donut taken?", "Sunny's Donuts. Open from six!"],
+    "voice": "am_puck", "mood": "pop", "hit": ["sir", "donut"], "fx": [["pop", "sir", -0.05], ["boing", "taken", 0.1]]
+  }
+}
