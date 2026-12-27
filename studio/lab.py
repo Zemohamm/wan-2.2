@@ -81,6 +81,8 @@ def ours(path):
         for v in V:
             if v.get("views24") is not None and v.get(key): g.setdefault(v[key], []).append(v["views24"])
         print(" ", key, {k: f"{int(median(q)):,} (n={len(q)}{'' if len(q) >= 5 else ', too few'})" for k, q in g.items()} or "nothing logged yet")
+    notes = Path(path).with_name("lessons.md")
+    if notes.exists(): print("\n" + notes.read_text())
 
 
 if __name__ == "__main__":
