@@ -15,6 +15,7 @@ MOODS = {
     "mystery": dict(bpm=96, chords=[(0, 3, 7), (1, 5, 8), (0, 3, 7), (-1, 2, 6)], tune=[12, None, 11, None, 7, None, 8, None, 7, None, 3, 2, 0, None, -1, None]),
     "lullaby": dict(bpm=108, chords=[(0, 3, 7), (-4, 0, 3), (3, 7, 10), (-1, 2, 5)], tune=[12, 10, 7, None, 8, 7, 3, None, 10, 7, 3, None, 5, 2, -1, None]),
     "romance": dict(bpm=88, chords=[(0, 4, 7), (-3, 0, 4), (5, 9, 12), (-5, -1, 2)], tune=[7, None, 12, 11, 9, None, 7, 4, 9, None, 7, 5, 4, None, 2, None]),
+    "sorrow": dict(bpm=76, chords=[(0, 3, 7), (-4, 0, 3), (3, 7, 10), (-2, 2, 5)], tune=[7, None, 10, 12, 8, None, 7, 3, 10, None, 7, 5, 5, None, 2, None]),
 }
 
 
