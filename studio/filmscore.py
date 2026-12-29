@@ -75,7 +75,7 @@ def make(length, points, root="C", mood="mystery", seed=0):
     return s.fade(s.norm(mix) * curve[:, None], .01, .5)
 
 
-def under(mix_module, music, voice, below=7.0, dip=3.0):
+def under(mix_module, music, voice, below=10.0, dip=3.0):
     """Set the score `below` dB under the voice, measured on what a phone speaker can play, and dip it a little under words."""
     heard = np.stack([s.band(music[:, c], 200, 9000) for c in (0, 1)], 1)
     words = np.stack([s.band(voice, 200, 9000)] * 2, 1)
