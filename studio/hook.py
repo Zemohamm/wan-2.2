@@ -1,6 +1,6 @@
 """Check the opening and pacing of finished videos before upload.
 
-    python hook.py video.mp4 [more.mp4 ...]
+    python hook.py [--longest 90] video.mp4 [more.mp4 ...]      # step-by-step explainers may run past 48 s
 
 Measures what can be measured: when the first word lands, the words said in the first 3 seconds,
 picture changes, the longest stretch without one, cover text on frame one, and the closing line.
@@ -25,7 +25,7 @@ def cuts(path):
     return times, len(frames) / 24, frames[0]
 
 
-def check(path, model):
+def check(path, model, longest_allowed=48):
     times, length, first = cuts(path)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(raw, np.float32)
@@ -45,7 +45,7 @@ def check(path, model):
         "picture changes in first 3 s (2+)": (early >= 2, early),
         "no shot over 3.5 s": (longest[0] <= 3.5, f"{longest[0]} s at {longest[1]} s"),
         "no silence over 1.5 s": (quiet[0] <= 1.5, f"{quiet[0]} s at {quiet[1]} s"),
-        "under 48 s": (length < 48, round(length, 1)),
+        f"under {longest_allowed} s": (length < longest_allowed, round(length, 1)),
         "asks for a follow": (bool(re.search(r"subscribe|follow", ending, re.I)), ""),
     }
     return dict(file=Path(path).name, opening=opening, ending=ending, cuts=len(times), cover_white_pct=round(white, 1), tests={k: [bool(a), b] for k, (a, b) in tests.items()})
@@ -53,8 +53,11 @@ def check(path, model):
 
 if __name__ == "__main__":
     model = WhisperModel("small.en", device="cpu", compute_type="int8", cpu_threads=4)
-    for path in sys.argv[1:]:
-        r = check(path, model)
+    paths, limit = sys.argv[1:], 48
+    if paths[0] == "--longest":
+        limit, paths = float(paths[1]), paths[2:]
+    for path in paths:
+        r = check(path, model, limit)
         print(f"\n{r['file']}\n  OPENING: {r['opening']}\n  ENDING:  {r['ending']}\n  cuts {r['cuts']}, bright cover area {r['cover_white_pct']}%")
         for name, (ok, value) in r["tests"].items():
             print(f"  {'ok  ' if ok else 'FIX '} {name}  {value}")
