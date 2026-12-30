@@ -4,6 +4,8 @@
 
 brief.json: {"title", "idea", "today": "YYYY-MM-DD", "searched": how many videos were looked at,
   "trend": the current trend it rides, with its number and date, "music": what the music does and why,
+  "follow_reason": what a viewer gets by following, in one sentence (curiosity, missing out, a reward or a challenge),
+  "follow_line": the words inside the story, before the ending, that make them want it,
   "closest": the most similar video found, "different": what ours does that it does not,
   "proof": [{"id", "title", "views", "subs", "posted": "YYYY-MM-DD"}]}   # same core idea only, real numbers only
 
@@ -36,6 +38,7 @@ def judge(b, hook=None, mix=None):
         tests["finished video passes the hook check"] = (not bad, bad or "all passed")
     tests["rides a named current trend"] = (bool(b.get("trend")), b.get("trend"))
     tests["music chosen for this story"] = (bool(b.get("music")), b.get("music"))
+    tests["gives a reason to follow inside the story"] = (bool(b.get("follow_reason") and b.get("follow_line")), f"{b.get('follow_reason')} | line: {b.get('follow_line')}")
     bad = ["not checked yet"] if mix is None else [f"{k}: {v[1]}" for k, v in mix.items() if not v[0]]
     tests["music and sound effects pass the mix check"] = (not bad, bad or "all passed")
     strength = "strong" if len(big) >= 3 and any(x["subs"] < 50_000 for x in big) else "fair"
